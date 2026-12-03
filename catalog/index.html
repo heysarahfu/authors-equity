@@ -221,7 +221,9 @@ a.carousel-item:hover .ci-title{text-decoration:underline;}
   .full-title>*{flex:0 0 100%;}
   .full-title .cover{float:none;order:1;flex-basis:calc(50% - 7px);width:auto;margin:0;}
   .full-title .cover img,.full-title .cover .no-cover{aspect-ratio:2/3;height:auto;}
-  .full-title:has(.ft-meta.no-photo) .cover{flex-basis:100%;}
+  /* No author photo: the cover keeps the same half-width size it has when a
+     photo sits beside it, so the book looks the same size either way
+     instead of ballooning to the full phone width. */
   .full-title .byline{order:3;margin-top:14px;}
   .full-title h2{order:4;}
   .full-title .subtitle{order:5;}
