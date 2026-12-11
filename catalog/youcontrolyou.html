@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You Control You Tour Map</title>
-<meta name="claude:search" content="Interactive map of the United States showing the You Control You book tour college stops. Numbered gradient pins mark each campus; clicking a pin or a row in the chronological list opens date, time, venue and directions. Styled after the book cover with bold type and a blue-to-pink-to-orange-to-yellow palette.">
+<meta name="claude:search" content="Interactive map of the United States showing the You Control You book tour college stops. Numbered gradient pins mark each campus; clicking a pin or a row in the chronological list opens date, venue and directions. Styled after the book cover with bold type and a blue-to-pink-to-orange-to-yellow palette.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -186,22 +186,22 @@ body{background:var(--ycy-bg);color:var(--ycy-ink);font-family:"Montserrat","Hel
       <button class="ycy-nav next" type="button" aria-label="Next graphics">&#8250;</button>
     </div>
   </section>
-  <p class="ycy-foot">Dates, times and venues are subject to change. Many stops are campus events — check with the host school for access.</p>
+  <p class="ycy-foot">Dates and venues are subject to change. Many stops are campus events — check with the host school for access.</p>
 </section>
 
 <script>
 /* ===== TOUR DATA =====
    To add or edit a stop, edit this array. `x`/`y` are the pin position on the 975×610 map
-   (Albers USA projection, computed from lat/lon). `time`/`address` can be null → hidden.
+   (Albers USA projection, computed from lat/lon). `address` can be null → hidden. Times are intentionally not shown (placeholders).
    Past dates automatically render greyed-out. */
 const STOPS = [
  {
-  "date": "2026-12-05",
+  "date": "2026-12-19",
   "city": "Oshkosh",
   "st": "WI",
   "school": "University of Wisconsin Oshkosh",
   "venue": "University of Wisconsin Oshkosh",
-  "time": "12:00 PM",
+  "time": null,
   "address": null,
   "note": "Commencement",
   "lat": 44.0247,
@@ -215,7 +215,7 @@ const STOPS = [
   "st": "IN",
   "school": "Indiana University",
   "venue": "Indiana University",
-  "time": "12:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 39.1653,
@@ -229,7 +229,7 @@ const STOPS = [
   "st": "IA",
   "school": "University of Iowa",
   "venue": "University of Iowa",
-  "time": "1:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 41.6611,
@@ -243,7 +243,7 @@ const STOPS = [
   "st": "IA",
   "school": "William Penn University",
   "venue": "William Penn University",
-  "time": "1:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 41.2965,
@@ -257,7 +257,7 @@ const STOPS = [
   "st": "DC",
   "school": "George Washington University",
   "venue": "George Washington University",
-  "time": "12:00 PM",
+  "time": null,
   "address": "1918 F Street",
   "note": null,
   "lat": 38.8997,
@@ -271,7 +271,7 @@ const STOPS = [
   "st": "AR",
   "school": "University of Arkansas",
   "venue": "University of Arkansas",
-  "time": "1:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 36.0679,
@@ -285,7 +285,7 @@ const STOPS = [
   "st": "MA",
   "school": "Boston College",
   "venue": "Boston College",
-  "time": "12:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 42.3355,
@@ -294,12 +294,12 @@ const STOPS = [
   "y": 168.1
  },
  {
-  "date": "2027-02-18",
+  "date": "2027-02-22",
   "city": "Stanford",
   "st": "CA",
   "school": "Stanford University",
   "venue": "Stanford University",
-  "time": "12:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 37.4275,
@@ -313,7 +313,7 @@ const STOPS = [
   "st": "CO",
   "school": "University of Denver",
   "venue": "University of Denver",
-  "time": "1:00 PM",
+  "time": null,
   "address": "2199 S University Blvd",
   "note": null,
   "lat": 39.678,
@@ -322,12 +322,12 @@ const STOPS = [
   "y": 275.3
  },
  {
-  "date": "2027-02-28",
+  "date": "2027-02-26",
   "city": "Charlottesville",
   "st": "VA",
   "school": "University of Virginia",
   "venue": "University of Virginia",
-  "time": "12:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 38.0336,
@@ -341,7 +341,7 @@ const STOPS = [
   "st": "FL",
   "school": "Western Governors University",
   "venue": "Western Governors University",
-  "time": "9:30 AM",
+  "time": null,
   "address": "50 Marlins Way",
   "note": null,
   "lat": 25.7781,
@@ -355,7 +355,7 @@ const STOPS = [
   "st": "SC",
   "school": "University of South Carolina",
   "venue": "University of South Carolina",
-  "time": "11:45 AM",
+  "time": null,
   "address": "1501 Pendleton Street",
   "note": null,
   "lat": 34.0007,
@@ -364,12 +364,12 @@ const STOPS = [
   "y": 390.7
  },
  {
-  "date": "2027-04-01",
+  "date": "2027-04-06",
   "city": "Milwaukee",
   "st": "WI",
   "school": "Marquette University",
   "venue": "Marquette University",
-  "time": "1:00 PM",
+  "time": null,
   "address": "1250 W Wisconsin Ave",
   "note": null,
   "lat": 43.0389,
@@ -383,7 +383,7 @@ const STOPS = [
   "st": "WI",
   "school": "University of Wisconsin Oshkosh",
   "venue": "University of Wisconsin Oshkosh",
-  "time": "12:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 44.0247,
@@ -411,7 +411,7 @@ const STOPS = [
   "st": "NJ",
   "school": "Princeton University",
   "venue": "Princeton University",
-  "time": "1:00 PM",
+  "time": null,
   "address": null,
   "note": null,
   "lat": 40.3431,
@@ -425,7 +425,7 @@ const STOPS = [
   "st": "NC",
   "school": "Elon University",
   "venue": "Elon University",
-  "time": "1:00 PM",
+  "time": null,
   "address": "100 Campus Drive",
   "note": null,
   "lat": 36.103,
@@ -456,19 +456,20 @@ const LOGOS = {
  "Elon University": "elon.png"
 };
 const GRAPHICS = {
+ "2026-12-19|University of Wisconsin Oshkosh": "ycy-tour-2026-12-19-university-of-wisconsin-oshkosh.png",
  "2027-01-26|Indiana University": "ycy-tour-2027-01-26-indiana-university.png",
  "2027-01-27|University of Iowa": "ycy-tour-2027-01-27-university-of-iowa.png",
  "2027-01-28|William Penn University": "ycy-tour-2027-01-28-william-penn-university.png",
  "2027-02-03|George Washington University": "ycy-tour-2027-02-03-george-washington-university.png",
  "2027-02-16|University of Arkansas": "ycy-tour-2027-02-16-university-of-arkansas.png",
  "2027-02-18|Boston College": "ycy-tour-2027-02-18-boston-college.png",
- "2027-02-18|Stanford University": "ycy-tour-2027-02-18-stanford-university.png",
+ "2027-02-22|Stanford University": "ycy-tour-2027-02-22-stanford-university.png",
  "2027-02-24|University of Denver": "ycy-tour-2027-02-24-university-of-denver.png",
- "2027-02-28|University of Virginia": "ycy-tour-2027-02-28-university-of-virginia.png",
+ "2027-02-26|University of Virginia": "ycy-tour-2027-02-26-university-of-virginia.png",
  "2027-03-06|Western Governors University": "ycy-tour-2027-03-06-western-governors-university.png",
  "2027-03-16|University of South Carolina": "ycy-tour-2027-03-16-university-of-south-carolina.png",
- "2027-04-01|Marquette University": "ycy-tour-2027-04-01-marquette-university.png",
  "2027-04-01|University of Wisconsin Oshkosh": "ycy-tour-2027-04-01-university-of-wisconsin-oshkosh.png",
+ "2027-04-06|Marquette University": "ycy-tour-2027-04-06-marquette-university.png",
  "2027-04-13|University of Maine": "ycy-tour-2027-04-13-university-of-maine.png",
  "2027-04-14|Princeton University": "ycy-tour-2027-04-14-princeton-university.png",
  "2027-04-21|Elon University": "ycy-tour-2027-04-21-elon-university.png"
@@ -507,7 +508,6 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
   let current = null;
 
   const mapsUrl = s => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.venue, s.address && !/^(tbd|tdb)$/i.test(s.address) ? s.address : '', s.city, s.st].filter(Boolean).join(', '));
-  const timeStr = s => s.time || 'Time TBD';
   const place = s => s.city+', '+s.st;
 
   // ----- pins (one per city group) -----
@@ -531,7 +531,7 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
     li.className = 'row' + (s.past?' past':'');
     li.style.setProperty('--c', s.color);
     const detail = [
-      '<b>'+timeStr(s)+'</b> · '+fmt(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),
+      '<b>'+fmt(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</b>',
       s.venue && s.venue!==s.school ? s.venue : null,
       s.address ? s.address : null,
       s.note ? s.note : null
@@ -562,7 +562,7 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
     callout.innerHTML =
       '<button class="x" aria-label="Close">×</button>'+
       (LOGOS[s.school] ? '<img class="lg" src="'+LOGO_DIR+LOGOS[s.school]+'" alt="'+s.school+' logo">' : '')+
-      '<div class="date" style="color:'+s.color+'">'+fmt(s.date,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' · '+timeStr(s)+'</div>'+
+      '<div class="date" style="color:'+s.color+'">'+fmt(s.date,{weekday:'short',month:'short',day:'numeric',year:'numeric'})+'</div>'+
       '<h3>'+s.school+'</h3><p>'+place(s)+(s.address?'<br>'+s.address:'')+(s.note?'<br>'+s.note:'')+'</p>'+
       (others.length?'<p class="also"><b>Also here:</b> '+others.map(o=>fmt(o.date,{month:'short',day:'numeric',year:'numeric'})+' · '+o.school).join('<br>')+'</p>':'')+
       '<a class="dir" href="'+mapsUrl(s)+'" target="_blank" rel="noopener">Get directions →</a>';
