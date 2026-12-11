@@ -104,7 +104,7 @@ body{background:var(--ycy-bg);color:var(--ycy-ink);font-family:"Montserrat","Hel
 @media (max-width:820px){.ycy-listscroll{max-height:none}}
 .row{border-bottom:1px solid var(--ycy-line)}
 .row:last-child{border-bottom:0}
-.row button.head{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:34px 1fr 36px auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+.row button.head{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
 .row button.head:hover{background:var(--ycy-land)}
 .row button.head:focus-visible{outline:3px solid var(--ycy-ink);outline-offset:-3px}
 .badge{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(10,10,40,.3)}
@@ -125,14 +125,11 @@ body{background:var(--ycy-bg);color:var(--ycy-ink);font-family:"Montserrat","Hel
 .ycy-foot{margin:16px 0 0;text-align:center;font-size:12px;color:var(--ycy-muted);font-weight:500}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:820px){.callout{position:relative;width:auto;margin:10px 8px 4px}}
-@media (max-width:560px){.ycy{padding:20px 12px 24px}.pin{--pin:20px}.row button.head{grid-template-columns:30px 1fr 30px auto;gap:8px}}
+@media (max-width:560px){.ycy{padding:20px 12px 24px}.pin{--pin:20px}.row button.head{grid-template-columns:30px 1fr auto;gap:10px}}
 
 /* school logos: always on a white tile so dark wordmarks stay legible in dark mode */
 .lg{display:block;width:36px;height:36px;object-fit:contain;background:#fff;border:1px solid var(--ycy-line);border-radius:8px;padding:3px}
-.row button.head .lg{justify-self:center}
-@media (max-width:560px){.lg{width:30px;height:30px}}
 .callout .lg{width:auto;max-width:128px;height:40px;margin:0 0 10px;padding:4px 8px}
-.row .more .lg{width:auto;max-width:160px;height:44px;margin:0 0 10px;padding:4px 8px}
 
 /* tour graphics carousel */
 .ycy-gallery{margin-top:34px}
@@ -326,6 +323,7 @@ const STOPS = [
   "city": "Charlottesville",
   "st": "VA",
   "school": "University of Virginia",
+  "hold": true,
   "venue": "University of Virginia",
   "time": null,
   "address": null,
@@ -465,7 +463,6 @@ const GRAPHICS = {
  "2027-02-18|Boston College": "ycy-tour-2027-02-18-boston-college.png",
  "2027-02-22|Stanford University": "ycy-tour-2027-02-22-stanford-university.png",
  "2027-02-24|University of Denver": "ycy-tour-2027-02-24-university-of-denver.png",
- "2027-02-26|University of Virginia": "ycy-tour-2027-02-26-university-of-virginia.png",
  "2027-03-06|Western Governors University": "ycy-tour-2027-03-06-western-governors-university.png",
  "2027-03-16|University of South Carolina": "ycy-tour-2027-03-16-university-of-south-carolina.png",
  "2027-04-01|University of Wisconsin Oshkosh": "ycy-tour-2027-04-01-university-of-wisconsin-oshkosh.png",
@@ -492,7 +489,7 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
 
   const stops = STOPS.slice().sort((a,b)=>a.date.localeCompare(b.date));
   const n = stops.length;
-  stops.forEach((s,i)=>{ s.n=i+1; s.color=colorAt(n>1?i/(n-1):0); s.past = s.date < todayISO; });
+  stops.forEach((s,i)=>{ s.n=i+1; s.color=colorAt(n>1?i/(n-1):0); s.past = s.date < todayISO; s.grey = s.past || !!s.hold; });
 
   // group by city so shared cities share one pin
   const groups = {};
@@ -512,9 +509,9 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
 
   // ----- pins (one per city group) -----
   Object.values(groups).forEach(g=>{
-    const lead = g.find(s=>!s.past) || g[0];
+    const lead = g.find(s=>!s.grey) || g[0];
     const b = document.createElement('button');
-    b.className = 'pin' + (g.every(s=>s.past)?' past':'');
+    b.className = 'pin' + (g.every(s=>s.grey)?' past':'');
     b.style.left = (lead.x/MAP_W*100)+'%';
     b.style.top  = (lead.y/MAP_H*100)+'%';
     b.style.background = lead.color; b.style.setProperty('--c', lead.color);
@@ -528,7 +525,7 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
   // ----- list -----
   stops.forEach(s=>{
     const li = document.createElement('li');
-    li.className = 'row' + (s.past?' past':'');
+    li.className = 'row' + (s.grey?' past':'');
     li.style.setProperty('--c', s.color);
     const detail = [
       '<b>'+fmt(s.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'</b>',
@@ -539,11 +536,10 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
     li.innerHTML =
       '<button class="head" aria-expanded="false">'+
         '<span class="badge" style="background:'+s.color+'">'+s.n+'</span>'+
-        '<span><span class="school">'+s.school+'</span><span class="loc">'+place(s)+(s.past?'<span class="tag">Completed</span>':'')+'</span></span>'+
-        (LOGOS[s.school] ? '<img class="lg" src="'+LOGO_DIR+LOGOS[s.school]+'" alt="" loading="lazy">' : '<span></span>')+
+        '<span><span class="school">'+s.school+'</span><span class="loc">'+place(s)+(s.past?'<span class="tag">Completed</span>':(s.hold?'<span class="tag">TBA</span>':''))+'</span></span>'+
         '<span class="when">'+fmt(s.date,{month:'short',day:'numeric'})+'<span>'+fmt(s.date,{year:'numeric'})+'</span></span>'+
       '</button>'+
-      '<div class="more">'+(LOGOS[s.school] ? '<img class="lg" src="'+LOGO_DIR+LOGOS[s.school]+'" alt="'+s.school+' logo"><br>' : '')+detail+'<br><a href="'+mapsUrl(s)+'" target="_blank" rel="noopener">Get directions</a></div>';
+      '<div class="more">'+detail+'<br><a href="'+mapsUrl(s)+'" target="_blank" rel="noopener">Get directions</a></div>';
     li.querySelector('.head').addEventListener('click', ()=> current===s ? select(null) : select(s,false));
     listEl.appendChild(li);
     rows[s.n]=li;
@@ -588,7 +584,7 @@ const LOGO_DIR = '/assets/youcontrolyou/logos/', TOUR_DIR = '/assets/youcontroly
   // ----- tour graphics carousel (upcoming stops only) -----
   (function(){
     const car = $('#ycy-car'), prev = $('.ycy-nav.prev'), next = $('.ycy-nav.next');
-    stops.filter(s=>!s.past && GRAPHICS[s.date+'|'+s.school]).forEach(s=>{
+    stops.filter(s=>!s.grey && GRAPHICS[s.date+'|'+s.school]).forEach(s=>{
       const f = GRAPHICS[s.date+'|'+s.school], url = TOUR_DIR+f, label = fmt(s.date,{weekday:'short',month:'short',day:'numeric'});
       const fig = document.createElement('figure'); fig.className = 'ycy-slide'; fig.style.setProperty('--c', s.color);
       fig.innerHTML = '<img src="'+url+'" width="1080" height="1080" loading="lazy" alt="Tour graphic for '+s.school+', '+place(s)+', '+label+'">'+
